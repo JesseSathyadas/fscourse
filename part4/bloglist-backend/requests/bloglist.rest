@@ -1,0 +1,52 @@
+@baseUrl = http://localhost:3003/api
+@token = replace-with-token
+@blogId = replace-with-blog-id
+
+### Create a user
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "username": "tester",
+  "name": "Test User",
+  "password": "password123"
+}
+
+### Log in
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "tester",
+  "password": "password123"
+}
+
+### List users
+GET {{baseUrl}}/users
+
+### List blogs
+GET {{baseUrl}}/blogs
+
+### Create a blog (requires token)
+POST {{baseUrl}}/blogs
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Full Stack Open",
+  "author": "University of Helsinki",
+  "url": "https://fullstackopen.com/",
+  "likes": 5
+}
+
+### Update likes
+PUT {{baseUrl}}/blogs/{{blogId}}
+Content-Type: application/json
+
+{
+  "likes": 10
+}
+
+### Delete blog (owner token required)
+DELETE {{baseUrl}}/blogs/{{blogId}}
+Authorization: Bearer {{token}}
