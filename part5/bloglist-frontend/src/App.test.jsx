@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Blog from './components/Blog'
+import BlogView from './components/BlogView'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
@@ -85,5 +86,29 @@ describe('Notification', () => {
   it('renders nothing when there is no message', () => {
     const { container } = render(<Notification />)
     expect(container.firstChild).toBeNull()
+  })
+})
+
+describe('BlogView access control (exercise 5.27)', () => {
+  const viewBlog = { ...blog, user: { username: 'creator', name: 'Creator' } }
+
+  it('shows blog information and likes to unauthenticated users without action buttons', () => {
+    render(<MemoryRouter><BlogView blog={viewBlog} user={null} onLike={vi.fn()} onRemove={vi.fn()} /></MemoryRouter>)
+    expect(screen.getByText('Testing React')).toBeInTheDocument()
+    expect(screen.getByText('5 likes')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'like' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'remove' })).not.toBeInTheDocument()
+  })
+
+  it('shows only the like button to an authenticated non-owner', () => {
+    render(<MemoryRouter><BlogView blog={viewBlog} user={{ username: 'reader' }} onLike={vi.fn()} onRemove={vi.fn()} /></MemoryRouter>)
+    expect(screen.getByRole('button', { name: 'like' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'remove' })).not.toBeInTheDocument()
+  })
+
+  it('shows like and remove buttons to the blog creator', () => {
+    render(<MemoryRouter><BlogView blog={viewBlog} user={{ username: 'creator' }} onLike={vi.fn()} onRemove={vi.fn()} /></MemoryRouter>)
+    expect(screen.getByRole('button', { name: 'like' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'remove' })).toBeInTheDocument()
   })
 })
