@@ -31,7 +31,7 @@ test('all persons are returned as JSON', async () => {
 })
 test('a person can be added', async () => {
   const response = await api.post('/api/persons')
-    .send({ name: 'Katherine Johnson', number: '123456789' }).expect(201)
+    .send({ name: 'Katherine Johnson', number: '123-456789' }).expect(201)
   assert.equal(response.body.name, 'Katherine Johnson')
   assert.ok(response.body.id)
 })
