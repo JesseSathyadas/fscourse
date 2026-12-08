@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import api from './services/api'
 import Blog from './components/Blog'
+import BlogView from './components/BlogView'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
@@ -20,20 +21,7 @@ const BlogList = ({ user, blogs, onLike, onRemove }) => (
 const BlogDetails = ({ blogs, onLike, onRemove, user }) => {
   const { id } = useParams()
   const blog = blogs.find(item => item.id === id)
-  if (!blog) return <p>Blog not found. <Link to="/">Back to blogs</Link></p>
-  const owned = user && blog.user?.username === user.username
-
-  return (
-    <main className="blog-detail-page">
-      <h2>{blog.title}</h2>
-      <p>By {blog.author}</p>
-      <a href={blog.url} target="_blank" rel="noreferrer">{blog.url}</a>
-      <p>{blog.likes} likes {user && <button onClick={() => onLike(blog)}>like</button>}</p>
-      <p>Added by {blog.user?.name || blog.user?.username || 'unknown'}</p>
-      {owned && <button onClick={() => onRemove(blog)}>remove</button>}
-      <p><Link to="/">Back to blogs</Link></p>
-    </main>
-  )
+  return <BlogView blog={blog} onLike={onLike} onRemove={onRemove} user={user} />
 }
 
 const CreateBlog = ({ onCreate }) => {
