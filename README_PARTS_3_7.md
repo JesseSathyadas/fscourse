@@ -21,4 +21,4 @@ Each part has its own GitHub Actions workflow under `.github/workflows/`. Each w
 - Part 3 deployment and Part 5/7 external hosting are not performed automatically. They require user-owned hosting accounts and environment credentials.
 - Part 4 requires `MONGODB_URI` and a strong `SECRET`; see each project's `.env.example`.
 - Part 7's sample service uses process memory to demonstrate Server Actions and route revalidation. Data resets on restart; replace it with a persistent database before real production use.
-- The course provider has moved Parts 6 onwards to MOOC.fi. Confirm the exact course/part mapping in your MOOC account before submitting these folders; a GitHub commit is not an official course submission.
+- The course provider has moved Parts 6 onwards to MOOC.fi. Part 6 here follows the April 2026 Zustand-based anecdote material; Part 7 here implements the separate MOOC.fi Next.js blog exercises. The legacy Extension material is a separate course offering, so confirm the exact course/part mapping in your MOOC account before submitting these folders. A GitHub commit is not an official course submission.
