@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: fscourse-phonebook
+    runtime: node
+    plan: free
+    buildCommand: cd part3/phonebook-backend && npm install && npm run build:ui
+    startCommand: cd part3/phonebook-backend && npm start
+    healthCheckPath: /info
+    envVars:
+      - key: MONGODB_URI
+        sync: false
