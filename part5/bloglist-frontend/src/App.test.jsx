@@ -4,6 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Blog from './components/Blog'
 import BlogView from './components/BlogView'
+import Togglable from './components/Togglable'
+import React, { createRef } from 'react'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
@@ -110,5 +112,25 @@ describe('BlogView access control (exercise 5.27)', () => {
     render(<MemoryRouter><BlogView blog={viewBlog} user={{ username: 'creator' }} onLike={vi.fn()} onRemove={vi.fn()} /></MemoryRouter>)
     expect(screen.getByRole('button', { name: 'like' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'remove' })).toBeInTheDocument()
+  })
+})
+
+describe('Togglable component (props.children and refs)', () => {
+  it('renders children only after the toggle button is clicked', async () => {
+    const user = userEvent.setup()
+    render(<Togglable buttonLabel="show form"><p>Child content</p></Togglable>)
+    expect(screen.queryByText('Child content')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'show form' }))
+    expect(screen.getByText('Child content')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Cancel' }))
+    expect(screen.queryByText('Child content')).not.toBeInTheDocument()
+  })
+
+  it('exposes toggleVisibility through a forwarded ref', async () => {
+    const ref = createRef()
+    render(<Togglable buttonLabel="show" ref={ref}><p>Ref content</p></Togglable>)
+    expect(screen.queryByText('Ref content')).not.toBeInTheDocument()
+    ref.current.toggleVisibility()
+    expect(screen.getByText('Ref content')).toBeInTheDocument()
   })
 })
