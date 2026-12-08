@@ -1,15 +1,19 @@
-name: Part 3 phonebook backend
+name: Part 3 phonebook
 
 on:
   push:
     branches:
-      - solutions/parts-3-7
+      - main
+      - solutions/part3-complete
     paths:
       - "part3/phonebook-backend/**"
+      - "part3/phonebook-frontend/**"
       - ".github/workflows/part3.yml"
   pull_request:
     paths:
       - "part3/phonebook-backend/**"
+      - "part3/phonebook-frontend/**"
+      - ".github/workflows/part3.yml"
 
 jobs:
   verify:
@@ -22,9 +26,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: part3/phonebook-backend/package-lock.json
       - run: npm install
-      - run: npm test
-      - run: npm test
-      - run: npm test
+      - name: Run API tests three times
+        run: |
+          npm test
+          npm test
+          npm test
       - run: npm run lint
       - run: npm run build:ui
