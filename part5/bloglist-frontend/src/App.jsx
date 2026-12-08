@@ -8,9 +8,10 @@ import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
 import Togglable from './components/Togglable'
 
-const BlogList = ({ user, blogs, onLike, onRemove }) => (
+const BlogList = ({ user, blogs, onLike, onRemove, onCreate }) => (
   <main>
     <h2>Blogs</h2>
+    {user && <CreateBlog onCreate={onCreate} />}
     <section aria-label="blog list">
       {[...blogs].sort((a, b) => b.likes - a.likes).map(blog => (
         <Blog key={blog.id} blog={blog} onLike={onLike} onRemove={onRemove} currentUser={user} />
@@ -143,7 +144,7 @@ const AppContent = () => {
       </nav>
       <Notification message={notice?.message} type={notice?.type} />
       <Routes>
-        <Route path="/" element={<BlogList user={user} blogs={blogs} onLike={like} onRemove={remove} />} />
+        <Route path="/" element={<BlogList user={user} blogs={blogs} onLike={like} onRemove={remove} onCreate={create} />} />
         <Route path="/blogs" element={<BlogList user={user} blogs={blogs} onLike={like} onRemove={remove} />} />
         <Route path="/login" element={user ? <p>You are logged in.</p> : <LoginForm onLogin={login} />} />
         <Route path="/blogs/:id" element={<BlogDetails blogs={blogs} onLike={like} onRemove={remove} user={user} />} />
