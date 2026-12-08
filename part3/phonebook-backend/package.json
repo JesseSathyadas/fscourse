@@ -8,7 +8,9 @@
     "dev": "nodemon index.js",
     "test": "node --test",
     "lint": "eslint .",
-    "build:ui": "cd ../phonebook-frontend && npm install && npm run lint && npm run build"
+    "build:ui": "cd ../phonebook-frontend && npm install && npm run lint && npm run build",
+    "watch": "node --watch index.js",
+    "mongo": "node mongo.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
