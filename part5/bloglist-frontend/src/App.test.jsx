@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Blog from './components/Blog'
@@ -130,7 +130,9 @@ describe('Togglable component (props.children and refs)', () => {
     const ref = createRef()
     render(<Togglable buttonLabel="show" ref={ref}><p>Ref content</p></Togglable>)
     expect(screen.queryByText('Ref content')).not.toBeInTheDocument()
-    ref.current.toggleVisibility()
+    await act(async () => {
+      ref.current.toggleVisibility()
+    })
     expect(screen.getByText('Ref content')).toBeInTheDocument()
   })
 })
