@@ -66,7 +66,7 @@ test('5.19: a logged-in user can create a blog', async ({ page }) => {
   await page.getByLabel('Author').fill('Jesse')
   await page.getByLabel('URL').fill('https://created.example')
   await page.getByRole('button', { name: 'Create', exact: true }).click()
-  await expect(page.getByText('Created by Playwright')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Created by Playwright' })).toBeVisible()
 })
 
 test('5.20: a logged-in user can like a blog', async ({ page }) => {
