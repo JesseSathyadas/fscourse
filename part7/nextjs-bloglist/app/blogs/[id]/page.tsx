@@ -1,5 +1,5 @@
 import {notFound} from 'next/navigation'
-import {getBlog} from '../../services/blogs'
+import {getBlog} from '../../services/blogs.js'
 import {incrementLikes} from '../../actions/blogs'
 export const dynamic='force-dynamic'
 export default async function BlogPage({params}:{params:Promise<{id:string}>}){
