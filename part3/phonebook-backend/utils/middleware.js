@@ -1,6 +1,7 @@
 import morgan from 'morgan'
+
 morgan.token('body', request => JSON.stringify(request.body))
-const requestLogger = morgan(':method :url :status :response-time ms - :body')
+const requestLogger = morgan(':method :url :status :res[content-length] - :response-time ms :body')
 const unknownEndpoint = (_request, response) => {
   response.status(404).json({ error: 'unknown endpoint' })
 }
