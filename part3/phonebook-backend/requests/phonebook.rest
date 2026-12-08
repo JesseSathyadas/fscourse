@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:3001
+@personId = replace-with-a-person-id
+
+### Get all phonebook entries
+GET {{baseUrl}}/api/persons
+
+### Get phonebook information
+GET {{baseUrl}}/info
+
+### Get one person
+GET {{baseUrl}}/api/persons/{{personId}}
+
+### Create a person
+POST {{baseUrl}}/api/persons
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "number": "040-123456"
+}
+
+### Update a person
+PUT {{baseUrl}}/api/persons/{{personId}}
+Content-Type: application/json
+
+{
+  "name": "Ada Lovelace",
+  "number": "040-654321"
+}
+
+### Delete a person
+DELETE {{baseUrl}}/api/persons/{{personId}}
