@@ -96,7 +96,8 @@ test('4.13-4.14: deleting a blog removes it and malformed IDs return 400', async
   const blog = await new Blog({ title: 'Delete me', url: 'https://delete.example', user: user._id }).save()
   await api.delete(`/api/blogs/${blog.id}`).set('Authorization', `Bearer ${token}`).expect(204)
   assert.equal(await Blog.countDocuments({}), 0)
-  await api.get('/api/blogs/not-an-id').expect(404)
+  await api.delete('/api/blogs/not-an-id').set('Authorization', `Bearer ${token}`).expect(400)
+  await api.put('/api/blogs/not-an-id').send({ likes: 1 }).expect(400)
 })
 
 test('4.15: users can be created and listed without exposing password hashes', async () => {
@@ -190,4 +191,36 @@ test('blog likes can be updated', async () => {
 test('GET /api/users and GET /api/blogs remain public', async () => {
   await api.get('/api/users').expect(200)
   await api.get('/api/blogs').expect(200)
+})
+
+test('4.13: deleting a blog without a token returns 401', async () => {
+  const blog = await new Blog({ title: 'No token delete', url: 'https://no-token-delete.example', user: user._id }).save()
+  await api.delete(`/api/blogs/${blog.id}`).expect(401)
+  assert.ok(await Blog.findById(blog.id))
+})
+
+test('4.13: deleting a non-existent blog returns 404', async () => {
+  const missingId = new mongoose.Types.ObjectId()
+  await api.delete(`/api/blogs/${missingId}`).set('Authorization', `Bearer ${token}`).expect(404)
+})
+
+test('4.14: updating likes returns the updated blog', async () => {
+  const blog = await new Blog({ title: 'Update', url: 'https://update-likes.example', user: user._id }).save()
+  const response = await api.put(`/api/blogs/${blog.id}`).send({ likes: 10 }).expect(200)
+  assert.equal(response.body.likes, 10)
+  assert.equal((await Blog.findById(blog.id)).likes, 10)
+})
+
+test('4.14: updating a non-existent blog returns 404', async () => {
+  const missingId = new mongoose.Types.ObjectId()
+  await api.put(`/api/blogs/${missingId}`).send({ likes: 10 }).expect(404)
+})
+
+test('4.14: negative likes are rejected', async () => {
+  const blog = await new Blog({ title: 'Negative', url: 'https://negative.example', user: user._id }).save()
+  await api.put(`/api/blogs/${blog.id}`).send({ likes: -1 }).expect(400)
+})
+
+test('user creation requires a non-empty name', async () => {
+  await api.post('/api/users').send({ username: 'validuser', name: ' ', password: 'secret123' }).expect(400)
 })
