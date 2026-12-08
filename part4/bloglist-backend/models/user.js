@@ -4,5 +4,6 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   passwordHash: { type: String, required: true },
 })
-userSchema.set('toJSON', { transform: (_doc, obj) => { obj.id = obj._id.toString(); delete obj._id; delete obj.__v; delete obj.passwordHash } })
+userSchema.virtual('blogs', { ref: 'Blog', localField: '_id', foreignField: 'user' })
+userSchema.set('toJSON', { virtuals: true, transform: (_doc, obj) => { obj.id = obj._id.toString(); delete obj._id; delete obj.__v; delete obj.passwordHash } })
 export default mongoose.model('User', userSchema)
