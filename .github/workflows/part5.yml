@@ -1,0 +1,24 @@
+name: Part 5 bloglist frontend
+on:
+  push:
+    branches: [solutions/parts-3-7]
+    paths: ["part5/bloglist-frontend/**", ".github/workflows/part5.yml"]
+  pull_request:
+    paths: ["part5/bloglist-frontend/**"]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: part5/bloglist-frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm test
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build

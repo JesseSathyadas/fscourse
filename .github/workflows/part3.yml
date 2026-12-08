@@ -1,0 +1,30 @@
+name: Part 3 phonebook backend
+
+on:
+  push:
+    branches:
+      - solutions/parts-3-7
+    paths:
+      - "part3/phonebook-backend/**"
+      - ".github/workflows/part3.yml"
+  pull_request:
+    paths:
+      - "part3/phonebook-backend/**"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: part3/phonebook-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm test
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build:ui
