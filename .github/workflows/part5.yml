@@ -1,10 +1,18 @@
 name: Part 5 bloglist frontend
+
 on:
   push:
-    branches: [solutions/parts-3-7]
-    paths: ["part5/bloglist-frontend/**", ".github/workflows/part5.yml"]
+    branches:
+      - main
+      - solutions/part5-complete
+    paths:
+      - "part5/bloglist-frontend/**"
+      - ".github/workflows/part5.yml"
   pull_request:
-    paths: ["part5/bloglist-frontend/**"]
+    paths:
+      - "part5/bloglist-frontend/**"
+      - ".github/workflows/part5.yml"
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -17,8 +25,14 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm test
-      - run: npm test
-      - run: npm test
+      - name: Run component tests three times
+        run: |
+          npm test
+          npm test
+          npm test
       - run: npm run lint
       - run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run end-to-end tests
+        run: npm run test:e2e
