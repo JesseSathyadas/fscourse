@@ -1,7 +1,6 @@
 import express from 'express'
 import bcrypt from 'bcryptjs'
 import User from '../models/user.js'
-import Blog from '../models/blog.js'
 const router=express.Router()
 router.get('/',async(_req,res,next)=>{try{res.json(await User.find({}).populate('blogs'))}catch(e){next(e)}})
 router.post('/',async(req,res,next)=>{
