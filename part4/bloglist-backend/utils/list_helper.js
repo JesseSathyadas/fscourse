@@ -1,4 +1,4 @@
-const dummy = blogs => 1
+const dummy = _blogs => 1
 const totalLikes = blogs => blogs.reduce((sum,blog)=>sum+blog.likes,0)
 const favoriteBlog = blogs => blogs.length===0?undefined:blogs.reduce((best,blog)=>blog.likes>best.likes?blog:best)
 const mostBlogs = blogs => {
