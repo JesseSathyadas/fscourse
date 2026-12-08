@@ -10,7 +10,7 @@ const Alert = styled.div`
 `
 
 const Notification = ({ message, type = 'success' }) => (
-  message ? <Alert $type={type} role="alert">{message}</Alert> : null
+  message ? <Alert className={`notification ${type}`} $type={type} role="alert">{message}</Alert> : null
 )
 Notification.propTypes = { message: PropTypes.string, type: PropTypes.oneOf(['success', 'error']) }
 export default Notification
