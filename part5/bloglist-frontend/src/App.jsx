@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import api from './services/api'
 import Blog from './components/Blog'
@@ -6,6 +6,7 @@ import BlogView from './components/BlogView'
 import BlogForm from './components/BlogForm'
 import LoginForm from './components/LoginForm'
 import Notification from './components/Notification'
+import Togglable from './components/Togglable'
 
 const BlogList = ({ user, blogs, onLike, onRemove }) => (
   <main>
@@ -25,6 +26,19 @@ const BlogDetails = ({ blogs, onLike, onRemove, user }) => {
 }
 
 const CreateBlog = ({ onCreate }) => {
+  const formRef = useRef()
+  const handleCreate = async blog => {
+    const success = await onCreate(blog)
+    if (success) formRef.current.toggleVisibility()
+    return success
+  }
+  return (
+    <Togglable buttonLabel="Create new blog" ref={formRef}>
+      <BlogForm onCreate={handleCreate} />
+    </Togglable>
+  )
+}
+const CreateBlogPage = ({ onCreate }) => {
   const navigate = useNavigate()
   return <main><h2>Create a new blog</h2><BlogForm onCreate={async blog => {
     const success = await onCreate(blog)
@@ -133,7 +147,7 @@ const AppContent = () => {
         <Route path="/blogs" element={<BlogList user={user} blogs={blogs} onLike={like} onRemove={remove} />} />
         <Route path="/login" element={user ? <p>You are logged in.</p> : <LoginForm onLogin={login} />} />
         <Route path="/blogs/:id" element={<BlogDetails blogs={blogs} onLike={like} onRemove={remove} user={user} />} />
-        <Route path="/create" element={user ? <CreateBlog onCreate={create} /> : <LoginForm onLogin={login} />} />
+        <Route path="/create" element={user ? <CreateBlogPage onCreate={create} /> : <LoginForm onLogin={login} />} />
         <Route path="/users" element={user ? <Users blogs={blogs} /> : <LoginForm onLogin={login} />} />
         <Route path="*" element={<h2>Page not found</h2>} />
       </Routes>
