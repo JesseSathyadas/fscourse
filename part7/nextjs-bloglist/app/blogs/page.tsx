@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import {getBlogs} from '../services/blogs'
+import {getBlogs} from '../services/blogs.js'
 export const dynamic='force-dynamic'
 export default async function BlogsPage({searchParams}:{searchParams:Promise<{filter?:string}>}){
  const {filter=''}=await searchParams
