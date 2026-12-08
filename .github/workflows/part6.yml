@@ -1,0 +1,24 @@
+name: Part 6 state management
+on:
+  push:
+    branches: [solutions/parts-3-7]
+    paths: ["part6/state-management/**", ".github/workflows/part6.yml"]
+  pull_request:
+    paths: ["part6/state-management/**"]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: part6/state-management
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm test
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
