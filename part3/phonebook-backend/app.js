@@ -15,6 +15,7 @@ app.get('/info', async (_request, response, next) => {
   } catch (error) { next(error) }
 })
 app.use('/api/persons', personsRouter)
+app.use(express.static('dist'))
 app.use(middleware.unknownEndpoint)
 app.use(middleware.errorHandler)
 
