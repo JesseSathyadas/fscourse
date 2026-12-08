@@ -1,4 +1,4 @@
-import {test,beforeEach} from 'node:test'
+import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {getBlogs,getBlog,addBlog,likeBlog} from '../app/services/blogs.js'
 test('returns a list of seeded blogs',()=>{assert.ok(getBlogs().length>=3)})
