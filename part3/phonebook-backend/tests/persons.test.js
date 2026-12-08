@@ -82,3 +82,18 @@ test('the info endpoint reports the number of entries', async () => {
   const response = await api.get('/info').expect(200).expect('Content-Type', /html/)
   assert.match(response.text, /Phonebook has info for 2 people/)
 })
+
+test('names shorter than three characters are rejected', async () => {
+  await api.post('/api/persons')
+    .send({ name: 'Al', number: '040-123456' }).expect(400)
+})
+
+test('phone numbers with fewer than eight digits are rejected', async () => {
+  await api.post('/api/persons')
+    .send({ name: 'Short Number', number: '040-1234' }).expect(400)
+})
+
+test('phone numbers with at least eight digits and the expected format are accepted', async () => {
+  await api.post('/api/persons')
+    .send({ name: 'Valid Number', number: '040-123456' }).expect(201)
+})
