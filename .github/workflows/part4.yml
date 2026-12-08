@@ -1,10 +1,18 @@
 name: Part 4 bloglist backend
+
 on:
   push:
-    branches: [solutions/parts-3-7]
-    paths: ["part4/bloglist-backend/**", ".github/workflows/part4.yml"]
+    branches:
+      - main
+      - solutions/part4-complete
+    paths:
+      - "part4/bloglist-backend/**"
+      - ".github/workflows/part4.yml"
   pull_request:
-    paths: ["part4/bloglist-backend/**"]
+    paths:
+      - "part4/bloglist-backend/**"
+      - ".github/workflows/part4.yml"
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -17,7 +25,9 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm test
-      - run: npm test
-      - run: npm test
+      - name: Run tests three times
+        run: |
+          npm test
+          npm test
+          npm test
       - run: npm run lint
