@@ -1,0 +1,24 @@
+name: Part 7 Next.js
+on:
+  push:
+    branches: [solutions/parts-3-7]
+    paths: ["part7/nextjs-bloglist/**", ".github/workflows/part7.yml"]
+  pull_request:
+    paths: ["part7/nextjs-bloglist/**"]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: part7/nextjs-bloglist
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm test
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
